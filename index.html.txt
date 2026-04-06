@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>匿名印象实验</title>
+
+<style>
+body{
+font-family: "微软雅黑", sans-serif;
+background:#f4f4f4;
+text-align:center;
+padding:40px;
+}
+
+h1{
+font-weight:normal;
+}
+
+#container{
+background:white;
+padding:30px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+input{
+padding:10px;
+width:60%;
+font-size:16px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+margin-left:10px;
+cursor:pointer;
+}
+
+#words{
+margin-top:20px;
+}
+
+.word{
+display:inline-block;
+background:#eaeaea;
+padding:8px 12px;
+margin:5px;
+border-radius:5px;
+}
+
+#story{
+margin-top:30px;
+line-height:1.8;
+font-size:17px;
+color:#333;
+white-space:pre-line;
+}
+</style>
+</head>
+
+
+<body>
+
+<div id="container">
+
+<h1>匿名印象收集</h1>
+
+<p>请输入一个关于参与者的词语</p>
+
+<input id="inputWord" placeholder="例如：安静 / 神秘 / 疲惫">
+<button onclick="addWord()">提交</button>
+
+<div id="words"></div>
+
+<div id="story"></div>
+
+</div>
+
+
+
+<script>
+
+let words=[]
+
+
+function addWord(){
+
+let input=document.getElementById("inputWord")
+let word=input.value.trim()
+
+if(word===""){
+return
+}
+
+if(words.includes(word)){
+alert("这个词已经有人说过了")
+return
+}
+
+words.push(word)
+
+input.value=""
+
+renderWords()
+
+if(words.length>=5){
+generateStory()
+}
+
+}
+
+
+function renderWords(){
+
+let area=document.getElementById("words")
+
+area.innerHTML=""
+
+words.forEach(w=>{
+
+let span=document.createElement("span")
+span.className="word"
+span.innerText=w
+
+area.appendChild(span)
+
+})
+
+}
+
+
+
+function generateStory(){
+
+let storyArea=document.getElementById("story")
+
+let templates=[
+
+`他们说你是 {w1} 的。
+但也有人说，你更像 {w2}。
+
+在某些时刻，
+你像一段没有写完的句子，
+在空气里停顿。
+
+有人看见你的 {w3}，
+有人误解你的 {w4}，
+而真正留下的，
+可能只是那一点 {w5}。`,
+
+`关于你，人们给出了五种答案：
+
+{w1}
+{w2}
+{w3}
+{w4}
+{w5}
+
+但这些词并不是结论。
+
+它们只是五个陌生人在同一条河流边，
+向水里扔下的石子。`,
+
+`如果必须用五个词靠近你：
+
+也许是 {w1}，
+也许是 {w2}，
+也可能是某种被误读的 {w3}。
+
+而在更深处，
+是 {w4} 与 {w5} 之间
+那一段没有人真正理解的沉默。`
+]
+
+
+let template=templates[Math.floor(Math.random()*templates.length)]
+
+let text=template
+.replace("{w1}",words[0])
+.replace("{w2}",words[1])
+.replace("{w3}",words[2])
+.replace("{w4}",words[3])
+.replace("{w5}",words[4])
+
+storyArea.innerText=text
+
+}
+
+
+</script>
+
+</body>
+
+</html>
+
